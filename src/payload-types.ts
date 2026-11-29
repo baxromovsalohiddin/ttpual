@@ -180,6 +180,7 @@ export interface Media {
    * Short description of the image for screen readers and search engines.
    */
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -333,6 +334,7 @@ export interface VolunteerCertificate {
    * Internal note, not shown on the website.
    */
   reviewNote?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -551,6 +553,7 @@ export interface VolunteerCertificatesSelect<T extends boolean = true> {
   contact?: T;
   status?: T;
   reviewNote?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -569,6 +572,7 @@ export interface VolunteerCertificatesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
