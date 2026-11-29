@@ -145,7 +145,7 @@ export interface News {
    */
   excerpt?: string | null;
   /**
-   * Drag a photo here, or click Create New to upload one. Wide landscape photos work best.
+   * Drag a photo here, or click Create New to upload one. Any size works: it is cropped to fit automatically.
    */
   cover?: (number | null) | Media;
   content?: {
@@ -174,7 +174,7 @@ export interface News {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Drag photos straight onto this page or any image field. They are resized and compressed automatically, so phone photos are fine.
+ * Drag photos straight onto this page or any image field. Any size or shape is fine: the site resizes, compresses and crops each photo to fit. Open a photo and click its most important spot (a face, the project) to keep it in view when cropped.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -235,7 +235,7 @@ export interface Project {
    */
   summary: string;
   /**
-   * Drag a photo here, or click Create New to upload one. Wide landscape photos work best.
+   * Drag a photo here, or click Create New to upload one. Any size works: it is cropped to fit automatically.
    */
   cover?: (number | null) | Media;
   content?: {
@@ -702,7 +702,7 @@ export interface HomePage {
     title: string;
     subtitle?: string | null;
     /**
-     * Drag a photo here, or click Create New to upload one. Wide landscape photos work best.
+     * Drag a photo here, or click Create New to upload one. Any size works: it is cropped to fit automatically.
      */
     image?: (number | null) | Media;
   };
@@ -748,7 +748,7 @@ export interface AboutPage {
   id: number;
   intro: string;
   /**
-   * Drag a photo here, or click Create New to upload one. Wide landscape photos work best.
+   * Drag a photo here, or click Create New to upload one. Any size works: it is cropped to fit automatically.
    */
   image?: (number | null) | Media;
   content?: {
@@ -785,7 +785,7 @@ export interface AboutPage {
         name: string;
         position: string;
         /**
-         * Drag a portrait photo here, or click Create New.
+         * Drag a photo here, or click Create New. It is shown as a portrait (4:5), so keep the face near the middle or set the focal point.
          */
         photo?: (number | null) | Media;
         id?: string | null;

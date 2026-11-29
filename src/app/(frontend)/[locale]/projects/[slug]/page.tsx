@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: Props) {
               </p>
             )}
           </div>
-          <MediaImage media={project.cover} size="hero" priority sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[3/2] rounded-3xl ring-1 ring-white/10" />
+          <MediaImage media={project.cover} priority sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[3/2] rounded-3xl ring-1 ring-white/10" />
         </div>
       </header>
 
@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: Props) {
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
                   {gallery.map((image) => (
                     <a key={image.id} href={image.url ?? '#'} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl">
-                      <MediaImage media={image} size="thumbnail" sizes="(min-width: 768px) 25vw, 50vw" className="aspect-[3/2] transition-transform hover:scale-105" />
+                      <MediaImage media={image} sizes="(min-width: 768px) 25vw, 50vw" className="aspect-[3/2] transition-transform hover:scale-105" />
                     </a>
                   ))}
                 </div>

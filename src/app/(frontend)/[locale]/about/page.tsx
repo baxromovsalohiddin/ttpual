@@ -31,7 +31,7 @@ export default async function AboutPage({ params }: Props) {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <MediaImage media={about.image} size="card" sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] rounded-3xl lg:sticky lg:top-28 lg:aspect-[4/5]" />
+          <MediaImage media={about.image} ratio={4 / 5} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] rounded-3xl lg:sticky lg:top-28 lg:aspect-[4/5]" />
           <div>
             <RichText data={about.content} />
           </div>
@@ -76,7 +76,7 @@ export default async function AboutPage({ params }: Props) {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {about.leadership.map((person, i) => (
               <figure key={person.id ?? i} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
-                <MediaImage media={person.photo} size="card" sizes="(min-width: 1024px) 25vw, 50vw" className="aspect-[4/5]" />
+                <MediaImage media={person.photo} ratio={4 / 5} sizes="(min-width: 1024px) 25vw, 50vw" className="aspect-[4/5]" />
                 <figcaption className="p-5">
                   <p className="font-semibold text-navy-900">{person.name}</p>
                   <p className="mt-1 text-sm text-slate-500">{person.position}</p>

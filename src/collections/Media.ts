@@ -21,7 +21,7 @@ export const Media: CollectionConfig = {
   admin: {
     group: 'Content',
     description:
-      'Drag photos straight onto this page or any image field. They are resized and compressed automatically, so phone photos are fine.',
+      'Drag photos straight onto this page or any image field. Any size or shape is fine: the site resizes, compresses and crops each photo to fit. Open a photo and click its most important spot (a face, the project) to keep it in view when cropped.',
     defaultColumns: ['filename', 'alt', 'updatedAt'],
   },
   access: {
@@ -57,9 +57,12 @@ export const Media: CollectionConfig = {
     crop: false,
     // Huge phone photos are scaled down on upload so pages stay fast.
     resizeOptions: { width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true },
+    // Sizes only scale the photo down and keep its full frame. The site crops
+    // each picture to its box (3:2 cards, 4:5 portraits, 16:9 headers) around
+    // the focal point, so any shape of photo fits every place it is used.
     imageSizes: [
-      { name: 'thumbnail', width: 480, height: 320, position: 'centre' },
-      { name: 'card', width: 960, height: 640, position: 'centre' },
+      { name: 'thumbnail', width: 640, withoutEnlargement: true },
+      { name: 'card', width: 1280, withoutEnlargement: true },
       { name: 'hero', width: 1920, withoutEnlargement: true },
     ],
     adminThumbnail: 'thumbnail',

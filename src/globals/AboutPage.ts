@@ -10,7 +10,7 @@ export const AboutPage: GlobalConfig = {
   access: { read: anyone, update: isStaff },
   fields: [
     { name: 'intro', type: 'textarea', required: true, localized: true },
-    { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Drag a photo here, or click Create New to upload one. Wide landscape photos work best.' } },
+    { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Drag a photo here, or click Create New to upload one. Any size works: it is cropped to fit automatically.' } },
     { name: 'content', type: 'richText', localized: true },
     {
       name: 'values',
@@ -46,7 +46,7 @@ export const AboutPage: GlobalConfig = {
             { name: 'position', type: 'text', required: true, localized: true, admin: { width: '50%' } },
           ],
         },
-        { name: 'photo', type: 'upload', relationTo: 'media', admin: { description: 'Drag a portrait photo here, or click Create New.' } },
+        { name: 'photo', type: 'upload', relationTo: 'media', admin: { description: 'Drag a photo here, or click Create New. It is shown as a portrait (4:5), so keep the face near the middle or set the focal point.' } },
       ],
     },
   ],

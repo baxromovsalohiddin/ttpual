@@ -64,7 +64,7 @@ export default async function HomePage({ params }: Props) {
 
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             {heroImage ? (
-              <MediaImage media={heroImage} size="hero" priority sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/5] rounded-3xl ring-1 ring-white/15 sm:aspect-[4/3] lg:aspect-[4/5]" />
+              <MediaImage media={heroImage} ratio={4 / 5} priority sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/5] rounded-3xl ring-1 ring-white/15 sm:aspect-[4/3] lg:aspect-[4/5]" />
             ) : (
               <div className="relative mx-auto grid aspect-square max-w-sm place-items-center">
                 <div className="absolute inset-0 rounded-full border border-white/10" />

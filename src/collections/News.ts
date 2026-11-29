@@ -29,7 +29,7 @@ export const News: CollectionConfig = {
       maxLength: 280,
       admin: { description: 'One or two sentences shown on cards and in search results.' },
     },
-    { name: 'cover', type: 'upload', relationTo: 'media', admin: { description: 'Drag a photo here, or click Create New to upload one. Wide landscape photos work best.' } },
+    { name: 'cover', type: 'upload', relationTo: 'media', admin: { description: 'Drag a photo here, or click Create New to upload one. Any size works: it is cropped to fit automatically.' } },
     { name: 'content', type: 'richText', localized: true },
     slugField(),
     {

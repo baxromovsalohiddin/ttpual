@@ -52,7 +52,7 @@ export default async function NewsArticlePage({ params }: Props) {
 
       {asMedia(item.cover) && (
         <div className="container-site mt-10 max-w-5xl">
-          <MediaImage media={item.cover} size="hero" priority sizes="(min-width: 1024px) 1024px, 100vw" className="aspect-[16/9] rounded-3xl" />
+          <MediaImage media={item.cover} ratio={16 / 9} priority sizes="(min-width: 1024px) 1024px, 100vw" className="aspect-[16/9] rounded-3xl" />
         </div>
       )}
 
