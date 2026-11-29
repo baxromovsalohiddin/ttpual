@@ -2,7 +2,11 @@ import type { Metadata } from 'next'
 
 import { defaultLocale, type Locale, locales } from '@/i18n/locales'
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')
+/** Public site address: explicit setting, then Vercel's production domain, then localhost. */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SERVER_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+).replace(/\/$/, '')
 
 /** Public URL of a path in a given locale (the default locale has no prefix). */
 export function localizedPath(locale: Locale, path: string) {

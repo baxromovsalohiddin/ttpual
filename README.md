@@ -61,8 +61,8 @@ Useful scripts:
 
 1. Import the GitHub repository in Vercel (framework preset: Next.js).
 2. In the project's **Storage** tab add a **Neon Postgres** database and a **Blob** store. Vercel adds `DATABASE_URL` (or `POSTGRES_URL`; copy its value into `DATABASE_URL`) and `BLOB_READ_WRITE_TOKEN`.
-3. Add the remaining environment variables: `PAYLOAD_SECRET` (random, 32+ characters) and `NEXT_PUBLIC_SERVER_URL` (for example `https://alttpu.uz`, or the `*.vercel.app` address until the domain is bought).
-4. Set the **Build Command** to `pnpm ci`. It runs database migrations, then builds the site.
+3. Add the environment variable `PAYLOAD_SECRET` (random, 32+ characters). `NEXT_PUBLIC_SERVER_URL` is optional: without it the site uses its Vercel production address.
+4. Leave the build command as it is. Vercel runs the `vercel-build` script, which applies database migrations and then builds the site.
 5. Deploy, open `/admin` and create the first account (the first account is always an administrator). To load the demo content instead, run `pnpm seed` locally against the production `DATABASE_URL` once.
 6. When `alttpu.uz` is bought, add it under **Settings → Domains** and update `NEXT_PUBLIC_SERVER_URL`.
 
