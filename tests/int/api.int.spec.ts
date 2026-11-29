@@ -55,3 +55,20 @@ describe('Volunteer certificates', () => {
     ).rejects.toThrow()
   })
 })
+
+describe('Media uploads', () => {
+  it('fills the description from the file name when it is left empty', async () => {
+    payload ??= await getPayload({ config: await config })
+    const doc = await payload.create({
+      collection: 'media',
+      data: {},
+      file: { data: PNG, mimetype: 'image/png', name: `IMG_2024-robotics_fair-${Date.now()}.png`, size: PNG.length },
+      context: { disableRevalidate: true },
+    })
+    try {
+      expect(doc.alt).toBe('Robotics fair')
+    } finally {
+      await payload.delete({ collection: 'media', id: doc.id, context: { disableRevalidate: true } })
+    }
+  })
+})

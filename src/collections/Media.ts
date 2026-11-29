@@ -2,29 +2,61 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone, isStaff } from '@/access'
 
+/** "IMG_2024-graduation_day.jpg" -> "Graduation day" */
+function altFromFilename(filename: string | null | undefined): string {
+  const base = (filename || '')
+    .replace(/\.[a-z0-9]+$/i, '')
+    .replace(/^(img|dsc|pxl|photo|image)[-_ ]?\d*[-_ ]?/i, '')
+    .replace(/[-_.]+/g, ' ')
+    .replace(/\b\d{6,}\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (!base) return 'Photo'
+  return base.charAt(0).toUpperCase() + base.slice(1)
+}
+
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Image', plural: 'Media library' },
-  admin: { group: 'Content' },
+  admin: {
+    group: 'Content',
+    description:
+      'Drag photos straight onto this page or any image field. They are resized and compressed automatically, so phone photos are fine.',
+    defaultColumns: ['filename', 'alt', 'updatedAt'],
+  },
   access: {
     read: anyone,
     create: isStaff,
     update: isStaff,
     delete: isStaff,
   },
+  hooks: {
+    beforeChange: [
+      ({ data }) => {
+        if (!data.alt || !String(data.alt).trim()) {
+          data.alt = altFromFilename(data.filename)
+        }
+        return data
+      },
+    ],
+  },
   fields: [
     {
       name: 'alt',
-      label: 'Alternative text',
+      label: 'Description (optional)',
       type: 'text',
-      required: true,
       localized: true,
-      admin: { description: 'Short description of the image for screen readers and search engines.' },
+      admin: {
+        description: 'A few words about the photo, e.g. "Students at the robotics fair". Left empty, the file name is used.',
+      },
     },
   ],
   upload: {
-    mimeTypes: ['image/*'],
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'image/svg+xml'],
     focalPoint: true,
+    crop: false,
+    // Huge phone photos are scaled down on upload so pages stay fast.
+    resizeOptions: { width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true },
     imageSizes: [
       { name: 'thumbnail', width: 480, height: 320, position: 'centre' },
       { name: 'card', width: 960, height: 640, position: 'centre' },

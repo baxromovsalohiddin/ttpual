@@ -35,6 +35,7 @@ export function MediaImage({
         fill
         sizes={sizes}
         priority={priority}
+        unoptimized={doc.mimeType === 'image/svg+xml'}
         className="object-cover"
         style={{ objectPosition: `${doc.focalX ?? 50}% ${doc.focalY ?? 50}%` }}
       />

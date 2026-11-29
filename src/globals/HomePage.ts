@@ -16,7 +16,7 @@ export const HomePage: GlobalConfig = {
         { name: 'eyebrow', type: 'text', localized: true },
         { name: 'title', type: 'text', required: true, localized: true },
         { name: 'subtitle', type: 'textarea', localized: true },
-        { name: 'image', type: 'upload', relationTo: 'media' },
+        { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Drag a photo here, or click Create New to upload one. Wide landscape photos work best.' } },
       ],
     },
     {

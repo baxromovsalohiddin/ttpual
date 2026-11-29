@@ -10,7 +10,7 @@ export const AboutPage: GlobalConfig = {
   access: { read: anyone, update: isStaff },
   fields: [
     { name: 'intro', type: 'textarea', required: true, localized: true },
-    { name: 'image', type: 'upload', relationTo: 'media' },
+    { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Drag a photo here, or click Create New to upload one. Wide landscape photos work best.' } },
     { name: 'content', type: 'richText', localized: true },
     {
       name: 'values',
@@ -46,7 +46,7 @@ export const AboutPage: GlobalConfig = {
             { name: 'position', type: 'text', required: true, localized: true, admin: { width: '50%' } },
           ],
         },
-        { name: 'photo', type: 'upload', relationTo: 'media' },
+        { name: 'photo', type: 'upload', relationTo: 'media', admin: { description: 'Drag a portrait photo here, or click Create New.' } },
       ],
     },
   ],

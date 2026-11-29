@@ -32,7 +32,7 @@ export const Projects: CollectionConfig = {
       maxLength: 280,
       admin: { description: 'Short description shown on the project card.' },
     },
-    { name: 'cover', type: 'upload', relationTo: 'media' },
+    { name: 'cover', type: 'upload', relationTo: 'media', admin: { description: 'Drag a photo here, or click Create New to upload one. Wide landscape photos work best.' } },
     {
       type: 'tabs',
       tabs: [
@@ -70,6 +70,7 @@ export const Projects: CollectionConfig = {
               type: 'upload',
               relationTo: 'media',
               hasMany: true,
+              admin: { description: 'Drop several photos at once here, or click Create New. Drag them to change the order.' },
             },
             {
               name: 'videoUrl',

@@ -144,6 +144,9 @@ export interface News {
    * One or two sentences shown on cards and in search results.
    */
   excerpt?: string | null;
+  /**
+   * Drag a photo here, or click Create New to upload one. Wide landscape photos work best.
+   */
   cover?: (number | null) | Media;
   content?: {
     root: {
@@ -171,15 +174,17 @@ export interface News {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Drag photos straight onto this page or any image field. They are resized and compressed automatically, so phone photos are fine.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
   /**
-   * Short description of the image for screen readers and search engines.
+   * A few words about the photo, e.g. "Students at the robotics fair". Left empty, the file name is used.
    */
-  alt: string;
+  alt?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -229,6 +234,9 @@ export interface Project {
    * Short description shown on the project card.
    */
   summary: string;
+  /**
+   * Drag a photo here, or click Create New to upload one. Wide landscape photos work best.
+   */
   cover?: (number | null) | Media;
   content?: {
     root: {
@@ -253,6 +261,9 @@ export interface Project {
       }[]
     | null;
   mentor?: string | null;
+  /**
+   * Drop several photos at once here, or click Create New. Drag them to change the order.
+   */
   gallery?: (number | Media)[] | null;
   videoUrl?: string | null;
   links?:
@@ -690,6 +701,9 @@ export interface HomePage {
     eyebrow?: string | null;
     title: string;
     subtitle?: string | null;
+    /**
+     * Drag a photo here, or click Create New to upload one. Wide landscape photos work best.
+     */
     image?: (number | null) | Media;
   };
   stats?:
@@ -733,6 +747,9 @@ export interface HomePage {
 export interface AboutPage {
   id: number;
   intro: string;
+  /**
+   * Drag a photo here, or click Create New to upload one. Wide landscape photos work best.
+   */
   image?: (number | null) | Media;
   content?: {
     root: {
@@ -767,6 +784,9 @@ export interface AboutPage {
     | {
         name: string;
         position: string;
+        /**
+         * Drag a portrait photo here, or click Create New.
+         */
         photo?: (number | null) | Media;
         id?: string | null;
       }[]
