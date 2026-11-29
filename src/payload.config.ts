@@ -3,6 +3,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { en } from '@payloadcms/translations/languages/en'
 import { ru } from '@payloadcms/translations/languages/ru'
+import { randomBytes } from 'crypto'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -21,6 +22,9 @@ import { defaultLocale, locales } from './i18n/locales'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+const payloadSecret =
+  process.env.PAYLOAD_SECRET ||
+  (process.env.NODE_ENV === 'development' ? randomBytes(32).toString('hex') : '')
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
@@ -54,7 +58,7 @@ export default buildConfig({
   collections: [News, Projects, VolunteerOpportunities, VolunteerCertificates, Media, Users],
   globals: [HomePage, AboutPage, SiteSettings],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret: payloadSecret,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || '' },
