@@ -21,7 +21,7 @@ export const settings = {
     ru: 'Понедельник–суббота, 8:30–17:00',
     en: 'Monday–Saturday, 8:30–17:00',
   } satisfies L,
-  admissionUrl: 'https://my.maktab.uz',
+  admissionUrl: 'https://my.edu.uz/uz',
   admissionNote: {
     uz: 'Litseyga arizalar davlat portali orqali onlayn topshiriladi. Qabul muddatlari va talablar haqida qabul komissiyasidan maʼlumot oling.',
     ru: 'Заявки в лицей подаются онлайн через государственный портал. Сроки и требования уточняйте в приёмной комиссии.',
