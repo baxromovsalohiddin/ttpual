@@ -22,8 +22,8 @@ export function asMedia(value: unknown): Media | null {
   return value && typeof value === 'object' && 'url' in value ? (value as Media) : null
 }
 
-export function telHref(phone: string) {
-  return `tel:${phone.replace(/[^\d+]/g, '')}`
+export function telHref(phone: string | null | undefined) {
+  return `tel:${(phone ?? '').replace(/[^\d+]/g, '')}`
 }
 
 /** Accepts a full URL or a bare handle and returns a link. */

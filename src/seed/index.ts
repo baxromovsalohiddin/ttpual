@@ -3,7 +3,7 @@
  *
  *   SEED_ADMIN_EMAIL=you@example.com SEED_ADMIN_PASSWORD=... pnpm seed
  *
- * Safe to run more than once: documents that already exist (matched by slug) are skipped.
+ * Runs on every Vercel deploy but only fills a fresh, empty database.
  */
 import type { Payload, RequestContext } from 'payload'
 import { getPayload } from 'payload'
@@ -222,9 +222,17 @@ async function seedOpportunities(payload: Payload) {
 
 const payload = await getPayload({ config })
 await seedAdmin(payload)
-await seedGlobals(payload)
-await seedProjects(payload)
-await seedNews(payload)
-await seedOpportunities(payload)
-payload.logger.info('Seed complete.')
+
+// Demo content only goes into a fresh database, so redeploys never undo editors' changes.
+// Pass --force (pnpm seed --force) to fill in missing demo documents anyway.
+const existing = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+if (existing.phone && !process.argv.includes('--force')) {
+  payload.logger.info('Site already has content, skipping demo content.')
+} else {
+  await seedGlobals(payload)
+  await seedProjects(payload)
+  await seedNews(payload)
+  await seedOpportunities(payload)
+  payload.logger.info('Seed complete.')
+}
 process.exit(0)

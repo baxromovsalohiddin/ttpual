@@ -26,7 +26,7 @@ export default async function HomePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [home, settings, projects, news, volunteers, t, common] = await Promise.all([
+  const [home, settings, projects, news, volunteers, t, common, meta] = await Promise.all([
     getHomePage(locale),
     getSiteSettings(locale),
     getProjects({ locale, limit: 3 }),
@@ -34,6 +34,7 @@ export default async function HomePage({ params }: Props) {
     getVolunteerWall(locale),
     getTranslations('home'),
     getTranslations('common'),
+    getTranslations('meta'),
   ])
 
   const heroImage = asMedia(home.hero?.image)
@@ -48,7 +49,7 @@ export default async function HomePage({ params }: Props) {
             <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-[0.16em] text-navy-100 uppercase ring-1 ring-white/15">
               {home.hero?.eyebrow || common('since', { year: 2010 })}
             </p>
-            <h1 className="text-4xl leading-[1.08] font-semibold text-white sm:text-5xl lg:text-6xl">{home.hero.title}</h1>
+            <h1 className="text-4xl leading-[1.08] font-semibold text-white sm:text-5xl lg:text-6xl">{home.hero?.title || meta('fullName')}</h1>
             {home.hero?.subtitle && <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-200">{home.hero.subtitle}</p>}
             <div className="mt-10 flex flex-wrap gap-3">
               <ExternalButton href={settings.admissionUrl} variant="light" size="lg">

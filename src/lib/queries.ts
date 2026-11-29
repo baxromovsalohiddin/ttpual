@@ -12,9 +12,18 @@ export const NEWS_PAGE_SIZE = 9
 
 const published: Where = { _status: { equals: 'published' } }
 
+/** Used until staff fill in Site settings, so the layout never renders empty links. */
+const SETTINGS_FALLBACK = { address: '', phone: '', admissionUrl: 'https://my.edu.uz/uz' }
+
 export const getSiteSettings = cache(async (locale: Locale) => {
   const payload = await getPayloadClient()
-  return payload.findGlobal({ slug: 'site-settings', locale, depth: 0 })
+  const settings = await payload.findGlobal({ slug: 'site-settings', locale, depth: 0 })
+  return {
+    ...settings,
+    address: settings.address || SETTINGS_FALLBACK.address,
+    phone: settings.phone || SETTINGS_FALLBACK.phone,
+    admissionUrl: settings.admissionUrl || SETTINGS_FALLBACK.admissionUrl,
+  }
 })
 
 export const getHomePage = cache(async (locale: Locale) => {
