@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "siteName": "TTPU Akademik litseyi",
+    "fullName": "Toshkent shahridagi Turin politexnika universiteti akademik litseyi",
+    "description": "Toshkent shahridagi Turin politexnika universiteti akademik litseyi: matematika, fizika va informatikani chuqur oʻrganish, oʻquvchilar loyihalari va volontyorlik tarmogʻi."
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "about": "Litsey haqida",
+    "projects": "Oʻquvchilar loyihalari",
+    "volunteering": "Volontyorlik",
+    "news": "Yangiliklar",
+    "contacts": "Aloqa",
+    "apply": "Ariza topshirish",
+    "menu": "Menyuni ochish",
+    "close": "Menyuni yopish",
+    "language": "Til",
+    "skip": "Asosiy qismga oʻtish"
+  },
+  "common": {
+    "readMore": "Batafsil",
+    "viewAll": "Barchasini koʻrish",
+    "all": "Barchasi",
+    "back": "Orqaga",
+    "since": "{year}-yildan beri",
+    "partOf": "Toshkent shahridagi Turin politexnika universiteti tarkibida"
+  },
+  "home": {
+    "projectsTitle": "Oʻquvchilarimiz yaratgan loyihalar",
+    "projectsLead": "Litsey oʻquvchilari universitet ustozlari bilan birga yaratgan robotlar, dasturlar, tadqiqotlar va muhandislik prototiplari.",
+    "newsTitle": "Soʻnggi yangiliklar",
+    "newsLead": "Litsey hayotidan tadbirlar, yutuqlar va eʼlonlar.",
+    "whyTitle": "Nega aynan bizning litsey",
+    "volunteerEyebrow": "Yangi",
+    "volunteerTitle": "Oʻquvchilar volontyorlik tarmogʻi",
+    "volunteerText": "Oʻquvchilar oʻquvchilarga yordam beradi: repetitorlik, tadbirlar va ijtimoiy loyihalar. Ishtirok uchun volontyorlik sertifikati beriladi, bu esa universitetga kirishda yordam beradi.",
+    "volunteerCta": "Tarmoqqa qoʻshilish",
+    "admissionTitle": "9-sinf bitiruvchilarini qabul qilamiz",
+    "admissionText": "Arizalar davlat portali orqali onlayn topshiriladi. Talablar va muddatlar haqida aloqa sahifasida yoki qabul komissiyasidan bilib oling.",
+    "admissionCta": "Ariza topshirish",
+    "contactCta": "Qabul komissiyasi bilan bogʻlanish"
+  },
+  "about": {
+    "title": "Litsey haqida",
+    "lead": "Toshkent shahridagi Turin politexnika universiteti akademik litseyi 2010-yildan beri boʻlajak muhandislarni tayyorlaydi.",
+    "valuesTitle": "Qadriyatlarimiz",
+    "historyTitle": "Tarix",
+    "leadershipTitle": "Rahbariyat"
+  },
+  "projects": {
+    "title": "Oʻquvchilar loyihalari",
+    "lead": "Har yili oʻquvchilarimiz bilimlarini real loyihalarga aylantiradi, koʻpincha TTPU ustozlari bilan universitet laboratoriyalarida.",
+    "team": "Jamoa",
+    "supervisor": "Rahbar",
+    "year": "Yil",
+    "category": "Yoʻnalish",
+    "gallery": "Galereya",
+    "video": "Video",
+    "links": "Havolalar",
+    "empty": "Bu yoʻnalishda hozircha loyihalar yoʻq.",
+    "more": "Boshqa loyihalar",
+    "categories": {
+      "robotics": "Robototexnika",
+      "software": "Dasturlash",
+      "engineering": "Muhandislik",
+      "science": "Tabiiy fanlar",
+      "research": "Tadqiqot",
+      "social": "Ijtimoiy"
+    }
+  },
+  "news": {
+    "title": "Yangiliklar",
+    "lead": "Litsey tadbirlari, yutuqlari va eʼlonlari.",
+    "empty": "Hozircha yangiliklar yoʻq.",
+    "previous": "Oldingi",
+    "next": "Keyingi",
+    "page": "{page}-sahifa, jami {total}",
+    "more": "Boshqa yangiliklar",
+    "categories": {
+      "news": "Yangilik",
+      "event": "Tadbir",
+      "achievement": "Yutuq",
+      "announcement": "Eʼlon"
+    }
+  },
+  "volunteering": {
+    "title": "Oʻquvchilar volontyorlik tarmogʻi",
+    "lead": "Oʻquvchilar oʻquvchilar uchun ishlaydi: repetitorlik, maktab tadbirlari, ijtimoiy va ekologik loyihalar. Har bir faoliyat uchun universitetga kirishda yordam beradigan volontyorlik sertifikati beriladi.",
+    "howTitle": "Qanday ishlaydi",
+    "steps": {
+      "1": { "title": "Faoliyatni tanlang", "text": "Quyidagi ochiq imkoniyatlardan birini tanlang yoki koordinatorga oʻz loyihangizni taklif qiling." },
+      "2": { "title": "Ishtirok eting", "text": "Boshqa oʻquvchilarga yordam bering va soatlaringizni qayd eting." },
+      "3": { "title": "Sertifikat oling", "text": "Tashkilotchi ismingiz va soatlaringiz koʻrsatilgan sertifikat beradi." },
+      "4": { "title": "Shu yerga yuklang", "text": "Sertifikatni yuboring. Tekshiruvdan soʻng u litsey volontyorlar devorida paydo boʻladi." }
+    },
+    "opportunitiesTitle": "Imkoniyatlar",
+    "opportunitiesEmpty": "Hozircha ochiq imkoniyatlar yoʻq. Keyinroq qayta tashrif buyuring.",
+    "open": "Ochiq",
+    "completed": "Yakunlangan",
+    "hours": "{count} soat",
+    "organizer": "Tashkilotchi",
+    "location": "Joy",
+    "contact": "Aloqa",
+    "wallTitle": "Volontyorlar devori",
+    "wallLead": "Oʻquvchilarimizning tasdiqlangan sertifikatlari.",
+    "wallEmpty": "Hozircha tasdiqlangan sertifikatlar yoʻq. Birinchi boʻling!",
+    "statCertificates": "Sertifikatlar",
+    "statHours": "Volontyorlik soatlari",
+    "statStudents": "Volontyorlar",
+    "viewCertificate": "Sertifikatni koʻrish",
+    "form": {
+      "title": "Sertifikatingizni yuklang",
+      "lead": "Koordinator har bir arizani eʼlon qilishdan oldin tekshiradi.",
+      "studentName": "Familiya, ism",
+      "grade": "Sinf",
+      "gradePlaceholder": "masalan, 11-A",
+      "activity": "Faoliyat",
+      "activityPlaceholder": "Nima qildingiz?",
+      "opportunity": "Tarmoqdagi imkoniyat",
+      "opportunityNone": "Boshqa faoliyat",
+      "organization": "Kim tomonidan berilgan",
+      "hours": "Soatlar",
+      "issueDate": "Sertifikat sanasi",
+      "contact": "Telefon yoki Telegram",
+      "contactHint": "Faqat xodimlar koʻradi.",
+      "file": "Sertifikat fayli",
+      "fileHint": "PDF, JPG, PNG yoki WEBP, 4 MB gacha.",
+      "consent": "Sertifikat haqiqiy ekanini tasdiqlayman va ismim, sinfim hamda faoliyatim saytda koʻrsatilishiga roziman.",
+      "submit": "Tekshiruvga yuborish",
+      "submitting": "Yuklanmoqda…",
+      "success": "Rahmat! Sertifikatingiz tekshiruvga yuborildi.",
+      "errors": {
+        "required": "Barcha majburiy maydonlarni toʻldiring.",
+        "file": "4 MB gacha boʻlgan PDF yoki rasm biriktiring.",
+        "consent": "Yuqoridagi bayonotni tasdiqlang.",
+        "server": "Xatolik yuz berdi. Keyinroq qayta urinib koʻring."
+      }
+    }
+  },
+  "contacts": {
+    "title": "Aloqa",
+    "lead": "Oʻquvchilar va ota-onalarning savollariga javob berishdan mamnunmiz.",
+    "address": "Manzil",
+    "phone": "Telefon",
+    "email": "Elektron pochta",
+    "hours": "Ish vaqti",
+    "social": "Ijtimoiy tarmoqlar",
+    "map": "Xarita",
+    "openMap": "Google Maps’da ochish",
+    "admissionTitle": "Qabul",
+    "admissionText": "Litseyga arizalar davlat portali orqali onlayn topshiriladi."
+  },
+  "footer": {
+    "tagline": "Toshkent shahridagi Turin politexnika universiteti kampusida aniq fanlarni chuqur oʻrganish.",
+    "explore": "Boʻlimlar",
+    "students": "Oʻquvchilarga",
+    "contact": "Aloqa",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "staff": "Xodimlar uchun kirish"
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "text": "Siz izlayotgan sahifa mavjud emas yoki koʻchirilgan.",
+    "home": "Bosh sahifaga qaytish"
+  }
+}
