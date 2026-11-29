@@ -3,6 +3,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { en } from '@payloadcms/translations/languages/en'
 import { ru } from '@payloadcms/translations/languages/ru'
+import { createHash } from 'crypto'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -18,6 +19,14 @@ import { AboutPage } from './globals/AboutPage'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
 import { defaultLocale, locales } from './i18n/locales'
+
+/**
+ * Signing secret for admin sessions. Set PAYLOAD_SECRET to choose one; otherwise it is derived
+ * from the database URL, which is already a secret that grants full access to the data.
+ */
+const secret =
+  process.env.PAYLOAD_SECRET ||
+  (process.env.DATABASE_URL ? createHash('sha256').update(`payload:${process.env.DATABASE_URL}`).digest('hex') : '')
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -54,7 +63,7 @@ export default buildConfig({
   collections: [News, Projects, VolunteerOpportunities, VolunteerCertificates, Media, Users],
   globals: [HomePage, AboutPage, SiteSettings],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || '' },
