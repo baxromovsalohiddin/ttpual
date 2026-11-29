@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { TracksSection } from '@/components/sections/TracksSection'
 import { MediaImage } from '@/components/ui/MediaImage'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { RichText } from '@/components/ui/RichText'
 import { Section, SectionHeader } from '@/components/ui/Section'
 import type { Locale } from '@/i18n/locales'
 import { pageMetadata } from '@/lib/metadata'
-import { getAboutPage } from '@/lib/queries'
+import { getAboutPage, getHomePage, getSiteSettings } from '@/lib/queries'
 
 export const revalidate = 300
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [about, t] = await Promise.all([getAboutPage(locale), getTranslations('about')])
+  const [about, home, settings, t] = await Promise.all([getAboutPage(locale), getHomePage(locale), getSiteSettings(locale), getTranslations('about')])
 
   return (
     <>
@@ -37,12 +38,14 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </Section>
 
+      <TracksSection tracks={home.tracks} admissionUrl={settings.admissionUrl} tone="muted" />
+
       {about.values && about.values.length > 0 && (
-        <Section tone="muted">
+        <Section>
           <SectionHeader title={t('valuesTitle')} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {about.values.map((value, i) => (
-              <div key={value.id ?? i} className="rounded-2xl bg-white p-7 ring-1 ring-slate-200">
+              <div key={value.id ?? i} className="rounded-2xl bg-navy-50 p-7">
                 <span className="font-serif text-sm font-semibold text-accent-600">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="mt-3 font-sans text-lg font-semibold">{value.title}</h3>
                 <p className="mt-2 leading-relaxed text-slate-600">{value.text}</p>
@@ -53,7 +56,7 @@ export default async function AboutPage({ params }: Props) {
       )}
 
       {about.timeline && about.timeline.length > 0 && (
-        <Section>
+        <Section tone="muted">
           <SectionHeader title={t('historyTitle')} />
           <ol className="relative grid gap-10 border-l-2 border-navy-100 pl-8 sm:ml-4">
             {about.timeline.map((entry, i) => (
@@ -68,7 +71,7 @@ export default async function AboutPage({ params }: Props) {
       )}
 
       {about.leadership && about.leadership.length > 0 && (
-        <Section tone="muted">
+        <Section>
           <SectionHeader title={t('leadershipTitle')} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {about.leadership.map((person, i) => (

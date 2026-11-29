@@ -88,10 +88,22 @@
     "lead": "Students work for students: tutoring, school events, social and environmental projects. Every activity earns a volunteering certificate that helps with university admission.",
     "howTitle": "How it works",
     "steps": {
-      "1": { "title": "Choose an activity", "text": "Pick an open opportunity below or propose your own project to the coordinator." },
-      "2": { "title": "Volunteer", "text": "Take part, help other students and record your hours." },
-      "3": { "title": "Get a certificate", "text": "The organiser issues a certificate with your name and hours." },
-      "4": { "title": "Upload it here", "text": "Submit the certificate. After review it appears on the lyceum's volunteers wall." }
+      "1": {
+        "title": "Choose an activity",
+        "text": "Pick an open opportunity below or propose your own project to the coordinator."
+      },
+      "2": {
+        "title": "Volunteer",
+        "text": "Take part, help other students and record your hours."
+      },
+      "3": {
+        "title": "Get a certificate",
+        "text": "The organiser issues a certificate with your name and hours."
+      },
+      "4": {
+        "title": "Upload it here",
+        "text": "Submit the certificate. After review it appears on the lyceum's volunteers wall."
+      }
     },
     "opportunitiesTitle": "Opportunities",
     "opportunitiesEmpty": "There are no open opportunities right now. Check back soon.",
@@ -162,5 +174,11 @@
     "title": "Page not found",
     "text": "The page you are looking for does not exist or was moved.",
     "home": "Go to the home page"
+  },
+  "tracks": {
+    "title": "Two study tracks",
+    "lead": "Choose the direction that fits your goals. Admission is based on entrance exams in three subjects.",
+    "exams": "Entrance exams",
+    "apply": "Apply online"
   }
 }

@@ -180,7 +180,6 @@ export interface Media {
    * Short description of the image for screen readers and search engines.
    */
   alt: string;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -334,7 +333,6 @@ export interface VolunteerCertificate {
    * Internal note, not shown on the website.
    */
   reviewNote?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -553,7 +551,6 @@ export interface VolunteerCertificatesSelect<T extends boolean = true> {
   contact?: T;
   status?: T;
   reviewNote?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -572,7 +569,6 @@ export interface VolunteerCertificatesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -703,6 +699,23 @@ export interface HomePage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Shown on the Home and About pages, including the entrance exam subjects.
+   */
+  tracks?:
+    | {
+        name: string;
+        icon: 'engineering' | 'economics' | 'science';
+        description: string;
+        exams?:
+          | {
+              subject: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   highlights?:
     | {
         title: string;
@@ -811,6 +824,20 @@ export interface HomePageSelect<T extends boolean = true> {
     | {
         value?: T;
         label?: T;
+        id?: T;
+      };
+  tracks?:
+    | T
+    | {
+        name?: T;
+        icon?: T;
+        description?: T;
+        exams?:
+          | T
+          | {
+              subject?: T;
+              id?: T;
+            };
         id?: T;
       };
   highlights?:

@@ -88,10 +88,22 @@
     "lead": "Oʻquvchilar oʻquvchilar uchun ishlaydi: repetitorlik, maktab tadbirlari, ijtimoiy va ekologik loyihalar. Har bir faoliyat uchun universitetga kirishda yordam beradigan volontyorlik sertifikati beriladi.",
     "howTitle": "Qanday ishlaydi",
     "steps": {
-      "1": { "title": "Faoliyatni tanlang", "text": "Quyidagi ochiq imkoniyatlardan birini tanlang yoki koordinatorga oʻz loyihangizni taklif qiling." },
-      "2": { "title": "Ishtirok eting", "text": "Boshqa oʻquvchilarga yordam bering va soatlaringizni qayd eting." },
-      "3": { "title": "Sertifikat oling", "text": "Tashkilotchi ismingiz va soatlaringiz koʻrsatilgan sertifikat beradi." },
-      "4": { "title": "Shu yerga yuklang", "text": "Sertifikatni yuboring. Tekshiruvdan soʻng u litsey volontyorlar devorida paydo boʻladi." }
+      "1": {
+        "title": "Faoliyatni tanlang",
+        "text": "Quyidagi ochiq imkoniyatlardan birini tanlang yoki koordinatorga oʻz loyihangizni taklif qiling."
+      },
+      "2": {
+        "title": "Ishtirok eting",
+        "text": "Boshqa oʻquvchilarga yordam bering va soatlaringizni qayd eting."
+      },
+      "3": {
+        "title": "Sertifikat oling",
+        "text": "Tashkilotchi ismingiz va soatlaringiz koʻrsatilgan sertifikat beradi."
+      },
+      "4": {
+        "title": "Shu yerga yuklang",
+        "text": "Sertifikatni yuboring. Tekshiruvdan soʻng u litsey volontyorlar devorida paydo boʻladi."
+      }
     },
     "opportunitiesTitle": "Imkoniyatlar",
     "opportunitiesEmpty": "Hozircha ochiq imkoniyatlar yoʻq. Keyinroq qayta tashrif buyuring.",
@@ -162,5 +174,11 @@
     "title": "Sahifa topilmadi",
     "text": "Siz izlayotgan sahifa mavjud emas yoki koʻchirilgan.",
     "home": "Bosh sahifaga qaytish"
+  },
+  "tracks": {
+    "title": "Ikki taʼlim yoʻnalishi",
+    "lead": "Maqsadingizga mos yoʻnalishni tanlang. Qabul uchta fan boʻyicha kirish imtihonlari asosida oʻtkaziladi.",
+    "exams": "Kirish imtihonlari",
+    "apply": "Ariza topshirish"
   }
 }

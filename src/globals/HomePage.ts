@@ -34,6 +34,43 @@ export const HomePage: GlobalConfig = {
       ],
     },
     {
+      name: 'tracks',
+      label: 'Study tracks',
+      type: 'array',
+      maxRows: 4,
+      labels: { singular: 'Track', plural: 'Tracks' },
+      admin: { description: 'Shown on the Home and About pages, including the entrance exam subjects.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'name', type: 'text', required: true, localized: true, admin: { width: '60%' } },
+            {
+              name: 'icon',
+              type: 'select',
+              required: true,
+              defaultValue: 'engineering',
+              options: [
+                { label: 'Engineering', value: 'engineering' },
+                { label: 'Economics', value: 'economics' },
+                { label: 'Science', value: 'science' },
+              ],
+              admin: { width: '40%' },
+            },
+          ],
+        },
+        { name: 'description', type: 'textarea', required: true, localized: true },
+        {
+          name: 'exams',
+          label: 'Entrance exam subjects',
+          type: 'array',
+          minRows: 1,
+          labels: { singular: 'Subject', plural: 'Subjects' },
+          fields: [{ name: 'subject', type: 'text', required: true, localized: true }],
+        },
+      ],
+    },
+    {
       name: 'highlights',
       label: 'Why choose us',
       type: 'array',

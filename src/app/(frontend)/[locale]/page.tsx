@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { NewsCard } from '@/components/cards/NewsCard'
 import { ProjectCard } from '@/components/cards/ProjectCard'
+import { TracksSection } from '@/components/sections/TracksSection'
 import { ButtonLink, ExternalButton } from '@/components/ui/Button'
 import { ArrowRight, Check, ExternalLink, Heart } from '@/components/ui/Icons'
 import { MediaImage } from '@/components/ui/MediaImage'
@@ -93,6 +94,8 @@ export default async function HomePage({ params }: Props) {
           </div>
         </div>
       )}
+
+      <TracksSection tracks={home.tracks} admissionUrl={settings.admissionUrl} tone="muted" />
 
       {/* Why us */}
       {home.highlights && home.highlights.length > 0 && (

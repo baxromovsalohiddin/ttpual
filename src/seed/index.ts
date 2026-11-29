@@ -13,6 +13,7 @@ import type { Locale } from '@/i18n/locales'
 import { locales } from '@/i18n/locales'
 
 import { about, home, type L, news, opportunities, projects, settings } from './content'
+import { fillTracks } from './fillTracks'
 
 const context: RequestContext = { disableRevalidate: true }
 const translated = locales.filter((l) => l !== 'uz')
@@ -120,6 +121,7 @@ async function seedGlobals(payload: Payload) {
       },
     })
   }
+  await fillTracks(payload)
   payload.logger.info('Seeded site settings, home page and about page.')
 }
 
